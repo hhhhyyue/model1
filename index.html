@@ -1,0 +1,348 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>悬椅与红月 · 牵绸入乐</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eee6d7;background:#090b10;font:14px "Microsoft YaHei UI",sans-serif;overflow:hidden;--gold:#e5c596;--head:76px;--foot:78px}button{cursor:pointer;font:inherit;color:#b9bbc3;background:none;border:0;transition:color .2s,background .2s;border-radius:5px;padding:10px 15px;white-space:nowrap;letter-spacing:1px}button:hover,button.on{color:var(--gold);background:#e9bc7b12}button:focus-visible{outline:1px solid var(--gold)}header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:0;right:0;padding:0 3%;background:#0e1016;gap:8px}
+header{top:0;height:var(--head);border-bottom:1px solid #cfa57232}footer{bottom:0;height:var(--foot);border-top:1px solid #cfa57232}
+strong{display:flex;align-items:center;gap:13px;font:26px KaiTi,STKaiti,serif;letter-spacing:4px;color:#f8e7c8}
+strong:before{content:"舞台";writing-mode:vertical-rl;padding:3px;color:#ffe5c5;background:#a22b21;font:13px KaiTi,serif;letter-spacing:1px;border:1px solid #d36049;outline:1px solid #a22b21;outline-offset:2px}
+section{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px}
+header section{height:100%;gap:22px}header section button{border-radius:0;position:relative;height:100%;padding:0 10px;letter-spacing:3px}header section button.on{background:linear-gradient(0deg,#efbe7d0f,transparent);color:#f5d5aa}header section .on:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--gold)}
+em{font:italic 15px Georgia;color:#c1986b;margin-right:9px;letter-spacing:0}
+canvas{cursor:grab;position:absolute;left:0;top:var(--head);width:100%;height:calc(100% - var(--head) - var(--foot));touch-action:none}
+aside{font:14px Consolas,"Microsoft YaHei",sans-serif;color:var(--gold);white-space:nowrap}
+#autoBtn{background:#e3c398;color:#221b15;font-weight:600;padding:11px 18px;margin-right:6px}#autoBtn:before{content:"▶";font-size:10px;margin-right:9px}#autoBtn.on:before{content:"■"}#autoBtn:hover{background:#f5dbb3}
+nav{position:absolute;bottom:calc(var(--foot) + 20px);right:3%;display:grid;grid-template-columns:repeat(3,36px);gap:4px}
+nav button{touch-action:none;user-select:none;border:1px solid #d9c4a34a;background:#0b0d14b8;font:17px Arial;padding:0;height:34px}nav button:active{background:#dfc49e;color:#17151a}
+small{color:#90949f;line-height:1.9;font-size:12px}svg{vertical-align:middle;margin:-3px 6px 0 0;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5}body.focus{--head:0px;--foot:0px}.focus header,.focus footer,.focus nav{display:none}#exit{display:none}.focus #exit{display:block;position:absolute;top:12px;right:12px;opacity:.28}.focus #exit:hover{opacity:1}
+@media(max-width:1120px){small{display:none}footer section{position:static;transform:none}button{padding:9px}header section{gap:5px}}
+@media(max-width:740px){body{--head:58px;--foot:95px}strong{font-size:18px;letter-spacing:1px;gap:8px}strong:before,em,header div span{display:none}header section{position:static;transform:none}header section button{padding:3px;letter-spacing:1px}footer{flex-direction:column;justify-content:center;gap:5px}button,#autoBtn{font-size:12px;padding:8px 6px;letter-spacing:0;margin:0}nav{grid-template-columns:repeat(3,31px);bottom:calc(var(--foot) + 6px)}nav button{height:29px}aside{font-size:12px}header div button{padding:6px}svg{margin:0}}
+@media(max-height:540px){body{--head:44px;--foot:45px}footer{flex-direction:row}footer aside{display:none}nav{bottom:calc(var(--foot) + 4px)}}
+@media(max-width:880px){header div span{display:none}header strong{font-size:17px;letter-spacing:0}header em{display:none}}@media(max-width:480px){header strong{display:none}} @media(max-width:520px){footer section{gap:1px}footer section button,footer #autoBtn{padding:7px 4px;letter-spacing:0}#autoBtn:before{display:none}} @media(max-width:1170px){header section{gap:3px}header section button{letter-spacing:1px;padding:0 7px}header em{display:none}}@media(max-width:740px){header strong{display:none}}@media(max-width:400px){header section button{padding:0 3px}} #cues{position:absolute;left:3%;bottom:calc(var(--foot) + 17px);display:grid;grid-template-columns:auto auto auto;background:#090a10cc;border:1px solid #cfa57240;border-radius:6px;padding:4px;align-items:center}#cues button{padding:7px 10px;font-size:13px;color:#f2d2ad}#scrub{grid-column:1/-1;width:96%;accent-color:#b84a3b;margin:3px auto 7px;height:8px}.focus #cues,#cues[hidden]{display:none}
+@media(max-width:1260px){header em{display:none}header section{gap:2px}header section button{padding:0 8px;letter-spacing:1px}}
+@media(max-width:990px){header strong{display:none}header section{position:static;transform:none}header div span{display:none}}
+@media(max-width:535px){header section button{padding:0 4px;letter-spacing:0}header div button{padding:4px}header{padding:0 1%;gap:0}#cues button{font-size:11px;padding:4px}#cues{left:1%}nav{right:1%}}
+@media(max-width:1390px){footer small{display:none}footer section{position:static;transform:none}footer button{padding:8px 10px}}@media(max-width:950px){footer button,#autoBtn{font-size:12px;padding:8px 5px;letter-spacing:0}footer section{gap:0}}@media(max-width:560px){footer section{max-width:100%;flex-wrap:wrap;justify-content:center}footer button,#autoBtn{padding:6px 5px}} 
+#cueLight,#takeProp{position:fixed;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .18s;z-index:1}
+#cueLight{background:radial-gradient(ellipse,#fff1 0%,#ffffff36 32%,#ffffff16 51%,transparent 72%);mix-blend-mode:screen}
+#takeProp{padding:8px 4px;color:#ffdc94;background:transparent;border:0;white-space:nowrap;font:600 clamp(12px,1.1vw,15px) "KaiTi","Microsoft YaHei",serif;letter-spacing:.05em;text-shadow:0 1px 3px #000,0 0 5px #000,0 0 9px #000}
+#cueLight.show,#takeProp.show{opacity:1}
+#takeProp.show{pointer-events:auto}
+.focus #takeProp{display:none}
+body:not(.focus){--foot:40px}footer #info{font-size:12px}footer small{line-height:1.2}
+@media(min-width:800px){footer small{display:block}}
+#score{padding:14px;background:#282225;border:1px solid #72543c;border-radius:9px}
+#score audio{display:block;width:100%;height:38px;margin-bottom:8px}
+#score p{color:#dfbf97;margin:6px 0 12px;font-size:13px}
+#score button{padding:7px 10px;color:#f7d8a1}#score button:first-of-type{background:#e8c595;color:#251915}
+#kit #soundRetry{color:#ffda9a}
+</style>
+<canvas id="cv"></canvas><div id="cueLight"></div><button id="takeProp" tabindex="-1" onclick="if(onDrape())pullSilk();else if(near>=0&&!worn[near])visit(near)"></button>
+<header><strong>悬椅与红月</strong>
+<section><button id="aBtn" onclick="choose(0)"><em>01</em>悬椅</button><button id="bBtn" onclick="choose(1)"><em>02</em>红月</button><button id="ledBtn" onclick="choose(2)"><em>03</em>大屏</button><button id="dBtn" onclick="choose(3)"><em>04</em>覆阶红绸</button><button id="eBtn" onclick="choose(4)"><em>05</em>悬刀</button></section>
+<div><input hidden type="file" id="artFile" accept="image/png,image/jpeg,image/webp"><button id="swapArt" onclick="artFile.click()">换画面</button><button title="工作灯" id="cBtn" onclick="clean=!clean;draw()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M4 20l3-3M17 7l3-3"/></svg><span>工作灯</span></button><button title="隐藏界面，按 Esc 返回" onclick="cinema(true)"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6"/></svg><span>纯画面</span></button></div></header>
+<nav><button style="grid-column:2" data-key="w">↑</button><button data-key="a" style="grid-column:1">←</button><button data-key="s">↓</button><button data-key="d">→</button></nav>
+<div id="cues"><button id="dropBtn" onclick="startKnife()">重播下降</button><button onclick="liftKnife()">升回</button><input aria-label="落景进度" type="range" min="0" max="1000" value="0" id="scrub" oninput="direction=0;progress=this.value/1000;draw()"></div><footer><aside id="info"></aside><small>按住左键或触控板拖动转头　滚轮缩放　双击回正　·　WASD 走位　<span class="propsKeys">E 拾取　F 抛扇</span><span class="silkKeys">E 扯下红绸</span></small></footer>
+<button id="exit" onclick="cinema(false)">退出纯画面　Esc</button>
+<style>
+#kit{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--head) + 9px);background:#090b11e8;border:1px solid #ac8c5d66;border-radius:7px;padding:4px;max-width:98%;width:max-content;text-align:center}#kit button{font-size:13px;padding:7px 10px}#kit .near,#kit .use{color:#141111;background:#ebc591}#kit .on{color:#ffda9a;background:#54362d}#hint{font-size:12px;padding:0 9px;color:#dfbf97}#kit button[hidden],.focus #kit{display:none}dialog{background:#15151c;color:#e9dac2;border:1px solid #ae8c5c;border-radius:8px;max-width:94vw}dialog label{display:block;margin:16px 0}dialog input{margin-left:10px;max-width:61vw}dialog::backdrop{background:#0009}
+@media(max-width:800px){#kit button{font-size:12px;letter-spacing:0;padding:5px}#hint{display:block;margin:3px}#kit{top:calc(var(--head) + 2px)}}
+
+#cueLight,#takeProp{position:fixed;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .18s;z-index:1}
+#cueLight{background:radial-gradient(ellipse,#fff1 0%,#ffffff36 32%,#ffffff16 51%,transparent 72%);mix-blend-mode:screen}
+#takeProp{padding:8px 4px;color:#ffdc94;background:transparent;border:0;white-space:nowrap;font:600 clamp(12px,1.1vw,15px) "KaiTi","Microsoft YaHei",serif;letter-spacing:.05em;text-shadow:0 1px 3px #000,0 0 5px #000,0 0 9px #000}
+#cueLight.show,#takeProp.show{opacity:1}
+#takeProp.show{pointer-events:auto}
+.focus #takeProp{display:none}
+</style>
+<div id="kit"><button id="bridge" onclick="toggleBridge()" hidden>E 跳上长凳</button><button id="dropChairs" onclick="restartChairs()" hidden>重放悬椅</button><button id="drum" onclick="startMoon()" hidden>E 登阶击鼓</button><button id="item0" onclick="visit(0)">1 四海之泪</button><button id="item1" onclick="visit(1)">2 奏折</button><button id="item2" onclick="visit(2)">3 折扇</button><button id="item3" onclick="visit(3)">4 狗尾巴草</button><button id="pull" hidden onclick="pullSilk()" title="走到第 15 级，右手牵绸下阶至台中">5 扯下红绸</button><button onclick="document.getElementById('sounds').showModal()">♫ 音频</button><button id="wear" onclick="el('wardrobe').showModal()">试衣</button><span id="hint" aria-live="polite"></span><button class="use" id="act" onclick="if(onDrape())pullSilk();else if(near>=0)visit(near)"></button><button id="cast" class="use" onclick="throwFan()">F 抛扇</button><button id="soundRetry" onclick="playAt(playing)">播放音频</button></div>
+<div id="stageMusic" hidden role="region" aria-label="舞台配乐与同步歌词">
+ <div class="album">
+  <div class="vinyl" aria-hidden="true"><i></i></div>
+  <div class="byline"><h2 id="songName"></h2><div id="singer"></div></div>
+  <button type="button" id="wordsToggle" onclick="toggleWords()" aria-expanded="true" aria-controls="words" title="收起歌词" aria-label="收起歌词"><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></button>
+ </div>
+ <div id="words" aria-label="同步歌词，点击歌词跳转"><div id="verse"></div></div>
+ <div class="transport">
+  <div class="elastic" id="seekBar"><input type="range" id="songSeek" min="0" max="1" step="0.01" value="0" aria-label="歌曲进度"><output></output></div>
+  <div class="timing"><time id="elapsed">00:00</time><time id="total">00:00</time></div>
+  <div class="controls">
+   <button type="button" onclick="jumpSong(-10)" aria-label="后退 10 秒" title="后退 10 秒"><svg viewBox="0 0 28 28"><path d="m10 2-4 4 4 4M6 6a11 11 0 1 1-2.8 11"/><text x="14" y="19">10</text></svg></button>
+   <button type="button" id="scoreToggle" onclick="toggleScore()" aria-label="暂停" title="暂停"><svg viewBox="0 0 24 24"><path id="playShape" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+   <button type="button" onclick="jumpSong(10)" aria-label="前进 10 秒" title="前进 10 秒"><svg viewBox="0 0 28 28"><path d="m18 2 4 4-4 4M22 6a11 11 0 1 0 2.8 11"/><text x="14" y="19">10</text></svg></button>
+   <div class="volume">
+    <button type="button" id="muteScore" aria-label="静音" title="静音" onclick="switchMute()"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="soundShape" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+    <div class="elastic" id="volumeBar"><input type="range" id="songVolume" min="0" max="100" step="1" value="100" aria-label="音量"><output></output></div>
+   </div>
+  </div>
+ </div>
+ <button type="button" id="retryScore" hidden onclick="toggleScore()">点击播放</button>
+ <audio id="player" preload="auto" playsinline hidden></audio>
+</div>
+
+<dialog id="sounds"><b>道具配乐</b><p>随动作播放，放回道具即停止。可在本次打开期间替换音频。</p>
+<div class="trackrow"><b>四海之泪</b><span id="track0">四海之泪</span><div><button onclick="playAt(0)">试听</button><button onclick="el('file0').click()">替换</button><input type="file" hidden id="file0" accept="audio/*" onchange="audioFile(event,0)"></div></div><div class="trackrow"><b>奏折</b><span id="track1">宣德</span><div><button onclick="playAt(1)">试听</button><button onclick="el('file1').click()">替换</button><input type="file" hidden id="file1" accept="audio/*" onchange="audioFile(event,1)"></div></div><div class="trackrow"><b>抛扇</b><span id="track2">笼中斗</span><div><button onclick="playAt(2)">试听</button><button onclick="el('file2').click()">替换</button><input type="file" hidden id="file2" accept="audio/*" onchange="audioFile(event,2)"></div></div><div class="trackrow"><b>狗尾巴草 / 长凳</b><span id="track3">风·舞·阳</span><div><button onclick="playAt(3)">试听</button><button onclick="el('file3').click()">替换</button><input type="file" hidden id="file3" accept="audio/*" onchange="audioFile(event,3)"></div></div>
+<div class="trackrow"><b>扯红绸</b><span id="track4">升天</span><div><button onclick="playAt(4)">试听</button><button onclick="el('file4').click()">替换</button><input type="file" hidden id="file4" accept="audio/*" onchange="audioFile(event,4)"></div></div>
+<div class="trackrow"><b>悬刀</b><span id="track6">影子</span><div><button onclick="playAt(6)">试听</button><button onclick="el('file6').click()">替换</button><input type="file" hidden id="file6" accept="audio/*" onchange="audioFile(event,6)"></div></div>
+<div class="trackrow"><b>红月击鼓</b><span id="track5">醉灯</span><div><button onclick="playAt(5)">试听</button><button onclick="el('file5').click()">替换</button><input type="file" hidden id="file5" accept="audio/*" onchange="audioFile(event,5)"></div></div>
+<p id="songState" role="status">内置六首配乐及同步歌词</p>
+<button id="panelToggle" onclick="toggleScore()" disabled>暂停</button><button onclick="silence()">停止播放</button><button onclick="this.closest('dialog').close()">完成</button></dialog>
+<dialog id="wardrobe" aria-labelledby="wTitle">
+<button class="return" onclick="this.closest('dialog').close()">返回舞台</button>
+<b id="wTitle">试衣 · 飞鱼服</b>
+<details id="exhibit">
+<summary><span>飞鱼服手办</span><span id="展签">展开赏鉴</span></summary>
+<div id="turntable" aria-label="手办三维展示区"><div id="f-state" role="status"></div></div>
+<div id="f-views" aria-label="手办视角">
+<button data-camera="front">正面</button><button data-camera="left">左侧</button><button data-camera="back">背面</button><button data-camera="right">右侧</button>
+<button id="f-home" title="恢复默认视角">复位</button>
+<button id="f-spin" aria-pressed="false">自动旋转</button>
+</div>
+<div class="f-clips"><select id="f-clip" aria-label="手办动作" disabled><option>静止原姿</option></select><button id="f-play" disabled>播放</button><input id="f-time" type="range" min="0" max="1000" step="1" value="0" aria-label="动作进度" disabled></div>
+<div class="f-help"><span>拖动旋转　滚轮缩放　右键平移</span><span>单指旋转　双指缩放或平移　两侧滑动面板</span></div>
+</details>
+
+<div class="legacy"><button data-suit="0" onclick="selectSuit(0)">手办原装</button></div>
+<p>原舞台演员试装 · 选择以下服装可切换演员，走动退出特写。</p>
+<div class="legacy"><button data-suit="1" onclick="selectSuit(1)">A　靛蓝云海</button>
+<button data-suit="2" onclick="selectSuit(2)">B　玄黑鎏金</button>
+<button data-suit="3" onclick="selectSuit(3)">C　绯红织锦</button></div>
+</dialog>
+<div id="figure-note" role="status">正在载入飞鱼服手办…</div>
+<template id="poster"><img src="./assets/poster.png"></template>
+
+<style>
+/* The score lives inside the stage area. Leave the actor and props on the right. */
+#stageMusic {
+ --ivory:#ffedcd;--accent:#ffd99f;--dim:#c1b8b8;--edge:clamp(20px,4vw,76px);
+ --ctl:clamp(39px,6vh,50px);--disc:clamp(48px,8.8vh,76px);
+ position:fixed;z-index:3;left:0;top:calc(var(--head) + 55px);bottom:calc(var(--foot) + 2px);
+ width:min(44vw,660px);padding:clamp(10px,3.2vh,48px) clamp(18px,2.6vw,50px) clamp(14px,4vh,54px) var(--edge);
+ color:var(--ivory);display:flex;flex-direction:column;justify-content:center;isolation:isolate;
+ font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;
+}
+#stageMusic::before {
+ content:"";position:absolute;inset:-55px -11vw -2px 0;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,#0b0a10f7 2%,#120e16eb 48%,#100c14ca 69%,transparent 100%),
+           radial-gradient(ellipse at 12% 15%,#8c241fc2,transparent 63%);
+}
+#stageMusic[hidden],#stageMusic [hidden],.focus #stageMusic,.focus #cueLight{display:none!important}
+#stageMusic button{padding:0;display:inline-flex;align-items:center;justify-content:center;color:#eee9e4;letter-spacing:0;border:0}
+#stageMusic button:hover{color:var(--accent);background:transparent}
+#stageMusic svg{margin:0;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
+.album{display:flex;align-items:center;gap:clamp(12px,1.3vw,22px)}
+.vinyl{flex:none;position:relative;width:var(--disc);height:var(--disc);border-radius:50%;box-shadow:0 4px 14px #0009,inset 0 0 0 1px #ffefd44d;
+ background:repeating-radial-gradient(circle,#ffe0a521 0 .45px,transparent .8px 2px),conic-gradient(from -35deg,#18151a,#65473a 18%,#17161b 28%,#15141a 50%,#544036 68%,#15141a 78%,#19171b);
+ animation:record-turn 19s linear infinite paused}
+.vinyl i,.vinyl i::after{position:absolute;inset:26%;border-radius:50%;background:radial-gradient(circle at 74% 30%,#f49668,#c14130 41%,#78201a 88%);box-shadow:0 0 0 1px #f6bc85aa,0 0 0 4px #19161c}
+.vinyl i::after{content:"";inset:43%;background:#160e12;box-shadow:0 0 0 1px #fcd299}
+@keyframes record-turn{to{transform:rotate(360deg)}}
+#stageMusic.running .vinyl{animation-play-state:running}
+.byline{min-width:0;flex:1}
+#songName,#singer{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#songName{font:650 clamp(23px,2.25vw,36px)/1.3 "Microsoft YaHei UI","PingFang SC",sans-serif;letter-spacing:.065em;margin:0}
+#singer{font-size:clamp(13px,1.04vw,17px);margin-top:5px;letter-spacing:.075em;color:#d6c9c5}
+#stageMusic #wordsToggle{width:36px;height:36px;border:1px solid #fff3;border-radius:50%;color:var(--ivory)}
+#stageMusic #wordsToggle:hover{background:#fff1}
+#wordsToggle svg{transition:transform .24s}
+#wordsToggle[aria-expanded=false] svg{transform:rotate(180deg)}
+#words{position:relative;flex:1;min-height:0;max-height:440px;margin:clamp(8px,2.1vh,28px) 0 6px;
+ overflow:hidden;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+#verse{position:absolute;left:0;top:50%;right:0;transition:transform .4s cubic-bezier(.22,.75,.28,1)}
+#stageMusic #verse .lyric{
+ display:block;text-align:left;white-space:normal;text-wrap:balance;width:100%;overflow-wrap:anywhere;line-break:strict;
+ font-size:clamp(15px,1.35vw,21px);line-height:1.58;color:#e4dcdaaf;padding:clamp(6px,1.12vh,14px) 2px;
+ font-weight:400;transition:color .25s,text-shadow .25s;letter-spacing:.035em;
+}
+#stageMusic #verse button.lyric{cursor:pointer}
+#stageMusic #verse button.lyric:hover{color:#fff8ec}
+#stageMusic #verse .lyric.current{font-weight:650;font-size:clamp(19px,1.72vw,28px);letter-spacing:.03em;color:var(--accent);text-shadow:0 2px 14px #e7984830}
+#stageMusic .transport{display:grid;gap:0;flex:none}
+.elastic{position:relative;display:flex;min-width:0;align-items:center;height:26px;color:var(--accent)}
+.elastic input{appearance:none;background:none;margin:0;width:100%;height:100%;cursor:pointer;touch-action:none;outline-offset:4px;transform:scaleX(var(--stretch,1));transform-origin:var(--from,left);transition:transform .36s cubic-bezier(.15,1.8,.36,1)}
+.elastic input:active{transition:none}
+.elastic input:focus-visible{outline:1px solid #ffc780;border-radius:2px}
+.elastic input::-webkit-slider-runnable-track{height:5px;border-radius:15px;background:linear-gradient(to right,var(--accent) var(--filled,0%),#fff3 var(--filled,0%));transition:height .17s}
+.elastic input::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:#fff1d8;margin-top:-3px;box-shadow:0 1px 3px #0004;transition:margin .17s}
+.elastic input:is(:hover,:focus-visible,:active)::-webkit-slider-runnable-track{height:11px}
+.elastic input:is(:hover,:focus-visible,:active)::-webkit-slider-thumb{margin-top:0}
+.elastic input::-moz-range-track{height:6px;border-radius:15px;background:#fff3}
+.elastic input::-moz-range-progress{height:6px;border-radius:15px;background:var(--accent)}
+.elastic input::-moz-range-thumb{width:10px;height:10px;border:none;border-radius:50%;background:#fff1d8}
+.elastic output{position:absolute;display:none;pointer-events:none;bottom:100%;left:clamp(17px,var(--progress,0%),calc(100% - 17px));transform:translateX(-50%);padding:4px 7px;border-radius:5px;color:#231813;background:#f8e2bc;font:600 12px Arial}
+.elastic input:is(:focus-visible,:active)+output{display:block}
+.timing{display:flex;justify-content:space-between;color:#d2c9c7;font:13px/1.16 Arial;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.controls{display:flex;align-items:center;gap:clamp(10px,1.2vw,24px);margin-top:clamp(5px,1.15vh,18px)}
+.controls button{width:32px;height:34px}
+.controls svg text{font:bold 11px Arial;stroke:none;fill:currentColor;text-anchor:middle}
+#stageMusic #scoreToggle{width:var(--ctl);height:var(--ctl);border-radius:50%;background:var(--ivory);color:#221a1b;transition:transform .17s,background .17s}
+#stageMusic #scoreToggle svg{fill:currentColor;stroke:none;width:51%;height:51%}
+#stageMusic #scoreToggle:hover{transform:scale(1.06);background:#fff5e6}
+.volume{margin-left:auto;display:flex;gap:6px;align-items:center;width:36%}
+.volume button{flex:none}
+.volume .elastic{flex:1;--accent:#ead9c5}
+#stageMusic #retryScore{margin-top:8px;padding:8px 16px;background:var(--ivory);color:#291e19}
+#stageMusic.compact{top:auto;padding-top:18px;padding-bottom:18px}
+#stageMusic.compact::before{inset:0 -4vw 0 0;mask-image:linear-gradient(transparent,#000 18%)}
+#stageMusic.compact .album{margin-bottom:4px}
+.trackrow{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #fff2;padding:7px 0}
+.trackrow span{color:#d4c6b6;max-width:40%;font-size:13px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.trackrow button{font-size:13px;color:#e8c69c;padding:7px 5px}
+#wardrobe button{border:1px solid #b8a07744;margin:3px}
+#wardrobe button:hover{border-color:#e8c38b}
+#kit button{padding-inline:7px}
+#kit button:disabled{cursor:default;color:#8c8890;background:none}
+header,#kit,footer,#exit{z-index:5}
+#cues,nav{z-index:4}
+body:has(#eBtn.on) #stageMusic{bottom:calc(var(--foot) + 80px)}
+@media(max-width:1100px){#hint{display:none}#kit button{padding-inline:6px}}
+@media(max-height:640px){
+ body:not(.focus){--head:55px;--foot:32px}
+ #stageMusic{--disc:46px;--ctl:38px;padding-top:9px;padding-bottom:13px}
+ #songName{font-size:22px}#singer{margin-top:2px;font-size:13px}
+ .controls{margin-top:4px}#words{margin:8px 0 0}
+ #stageMusic #verse .lyric{padding-block:6px}
+}
+@media(max-width:840px){
+ #kit{max-width:99%;top:calc(var(--head) + 5px)}
+ #kit button{padding:6px 4px;font-size:12px;letter-spacing:0}
+ #stageMusic{--edge:20px;width:46vw}
+ .controls{gap:7px}.volume{gap:2px}.volume button{width:25px}
+}
+@media(max-width:680px) and (min-height:481px){
+ #stageMusic,#stageMusic.compact{
+  --disc:39px;--ctl:37px;top:auto;bottom:var(--foot);height:min(38vh,298px);width:100%;padding:9px 5vw 12px;
+ }
+ #stageMusic.compact{height:auto}
+ #stageMusic::before,#stageMusic.compact::before{inset:-24px 0 0 0;background:linear-gradient(transparent,#100e15f7 15%,#100e15);mask-image:none}
+ #stageMusic #wordsToggle{width:31px;height:31px}
+ #songName{font-size:18px}#singer{font-size:12px;margin-top:0}
+ #words{margin:3px 0 0}
+ #stageMusic #verse .lyric{font-size:14px;line-height:1.36;padding:5px 1px;text-align:center}
+ #stageMusic #verse .lyric.current{font-size:17px}
+ body:has(#stageMusic:not([hidden])) nav{bottom:calc(var(--foot) + min(38vh,298px) + 12px)}
+ body:has(#stageMusic.compact:not([hidden])) nav{bottom:calc(var(--foot) + 158px)}
+ body:has(#eBtn.on) #stageMusic{bottom:var(--foot)}
+ body:has(#stageMusic:not([hidden])) #cues{bottom:calc(var(--foot) + min(38vh,298px) + 10px)}
+ #cues button{font-size:11px;padding:5px 4px}
+ .controls{margin-top:1px;gap:12px}.timing{font-size:11px}.elastic{height:22px}
+}
+@media(max-width:680px){#kit{width:98%;padding:2px}#kit button{font-size:11px;padding:5px 4px}header section button{letter-spacing:0;padding:4px}header{padding:0 1%}#kit #act{color:#ffdfac;background:transparent}}
+@media(max-width:420px){#kit button{padding:5px 3px}header section button,header div button{font-size:11px;padding:4px 3px}header div{display:flex;align-items:center}header section{gap:1px}}
+@media(max-height:480px){
+ body:not(.focus){--head:40px;--foot:24px}
+ #kit{padding:1px;top:calc(var(--head) + 3px)}#kit button{padding:4px 5px;font-size:11px}
+ #stageMusic{--disc:33px;--ctl:32px;top:calc(var(--head) + 34px);padding:6px 12px 5px 16px;width:47vw}
+ #stageMusic::before{top:-34px}
+ #songName{font-size:17px}#singer{font-size:11px;margin-top:0}.album{gap:10px}
+ #words{margin:3px 0 0}#stageMusic #verse .lyric{padding-block:4px;font-size:13px;line-height:1.35}
+ #stageMusic #verse .lyric.current{font-size:15px}.timing{font-size:11px}
+ .elastic{height:19px}.controls{margin-top:0}.controls button{width:26px;height:29px}
+ #cues{bottom:calc(var(--foot) + 3px)}#cues button{font-size:11px;padding:3px}
+ body:has(#eBtn.on) #stageMusic{bottom:calc(var(--foot) + 55px)}
+}
+@media(prefers-reduced-motion:reduce){#stageMusic *{transition:none!important;animation:none!important}}
+
+body.bridgeScene #kit button:not(#bridge),.bridgeScene .propsKeys,body.bridgeScene #hint:empty,body.moonScene #kit button:not(#drum),body.moonScene .propsKeys,.swords #kit,.swords .propsKeys{display:none}
+body.moonScene #kit,body.bridgeScene #kit{width:max-content}
+@media(min-width:841px){body.bridgeScene #stageMusic{width:min(34vw,540px);padding-left:2.4vw;padding-right:1.8vw}}
+@media(min-width:681px) and (max-width:840px){body.bridgeScene #stageMusic{width:38vw;padding-inline:14px}}
+#kit #bridge,#kit #drum,#kit #dropChairs{color:#ffdb9e;border:1px solid #a1754e87}
+#kit #bridge,#kit #drum{background:#55201c;padding:7px 16px}
+body.swords #cues{height:max-content;top:calc(var(--head) + 8px);bottom:auto!important;left:50%;transform:translateX(-50%);grid-template-columns:auto auto}
+body.swords #scrub{accent-color:#55b18a}
+@media(min-width:681px){body.swords #stageMusic.compact{width:min(34vw,460px);padding:10px 20px}}
+
+.silkKeys,.silkOnly .propsKeys,.silkOnly #kit button:not(#pull):not(#soundRetry),.silkOnly #hint:empty{display:none}
+.silkOnly .silkKeys{display:inline}
+.silkOnly #kit{width:max-content}
+.silkOnly #takeProp{padding:9px 13px;border:1px solid #edc18599;background:#250e10df;border-radius:6px;color:#ffdfab;font-size:15px}
+.silkOnly #takeProp:hover{border-color:#ffdb91;background:#521819}
+
+#wardrobe{width:min(530px,94vw);padding:20px;background:#16151a;color:#e9d6b8;border:1px solid #765738;box-shadow:0 20px 80px #0009;overscroll-behavior:contain}
+#wardrobe::backdrop{background:#09090ee6}
+#wardrobe b{font:23px KaiTi,STKaiti,serif;letter-spacing:2px;color:#f7dfb8}
+#wardrobe p{font-size:12px;line-height:1.65;color:#bbb1a4;margin:9px 0}
+#wardrobe .return{float:right;margin:0;padding:4px 10px}
+#wardrobe .legacy{display:flex;flex-wrap:wrap;gap:4px}
+#wardrobe .legacy button{font-size:13px;letter-spacing:0;padding:9px 7px;margin:0;flex:1}
+#wardrobe button.active,#wardrobe [aria-pressed=true]{color:#ffe0aa;border-color:#c69256;background:#8d472e52}
+#exhibit{margin:15px 0 10px;border-block:1px solid #cfa57242}
+#exhibit summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:13px 4px;color:var(--gold);letter-spacing:2px}
+#exhibit summary::-webkit-details-marker{display:none}
+#展签{font-size:12px;letter-spacing:1px}
+#展签:after{content:' ＋'}#exhibit[open] #展签:after{content:' －'}
+#turntable{height:clamp(236px,46vh,560px);position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#a2574099,transparent 60%),radial-gradient(ellipse 53% 5% at 50% 95%,#bc926d42,transparent)}
+#turntable:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#16151a,transparent 25%,transparent 75%,#16151a);pointer-events:none}
+#turntable #cv{position:absolute;inset:0 5%;width:90%;height:100%;touch-action:none;outline-offset:-2px}
+#f-views{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:9px}
+#f-views button{padding:8px 10px;margin:0;font-size:13px}
+.f-help{font-size:12px;text-align:center;color:#b8afa3;margin:10px auto 14px}
+.f-help span+span{display:none}
+#figure-note,#f-state{font-size:13px;color:#f8d4a3;text-align:center}
+#figure-note{position:fixed;z-index:6;bottom:calc(var(--foot) + 10px);left:50%;transform:translateX(-50%);background:#151115ee;border:1px solid #86613c;border-radius:7px;padding:9px 16px;max-width:85vw}
+#figure-note img,#f-state img{display:block;height:min(24vh,180px);margin:0 auto 7px;border-radius:3px}
+#figure-note button{color:#ffd497;text-decoration:underline}
+#f-state:not(:empty){position:absolute;inset:0;display:grid;align-content:center;justify-items:center;z-index:2}
+@media(pointer:coarse),(max-width:600px){.f-help span:first-child{display:none}.f-help span+span{display:inline}}
+@media(max-width:540px){#wardrobe{padding:13px}#f-views{gap:4px}#f-views button{font-size:12px;padding:8px 6px;letter-spacing:0}#wardrobe .legacy button{font-size:12px}#turntable{height:clamp(235px,45vh,480px)}}
+@media(max-height:540px) and (min-width:620px){#wardrobe:has(#exhibit[open]){width:min(900px,95vw);min-height:88vh}#wardrobe:has(#exhibit[open]){padding-right:min(50vw,460px)}#exhibit[open]{position:absolute;top:0;right:1.5%;width:48%;margin:0;border:none}#exhibit summary{padding:5px}#turntable{height:calc(86vh - 95px)}#f-views button{padding:5px 6px;font-size:12px}#f-views{margin:3px 0}.f-help{margin:4px auto}}
+
+.f-clips{display:flex;align-items:center;gap:8px;margin:9px auto 0;max-width:365px}
+.f-clips select,.f-clips button{color:var(--gold);background:#211c1c;font:13px "Microsoft YaHei UI",sans-serif;border:1px solid #765738;border-radius:5px;padding:6px 7px}
+.f-clips select{width:119px}
+#wardrobe .f-clips button{margin:0;padding:6px 10px}
+.f-clips input{margin:0;flex:1;min-width:40px;accent-color:#d5ac7e;cursor:pointer}
+.f-clips :disabled{opacity:.56;cursor:default}
+@media(min-height:541px){#turntable{height:clamp(218px,42vh,520px)}}
+@media(max-height:540px) and (min-width:620px){#turntable{height:calc(86vh - 130px)}.f-clips{margin-top:5px}}
+
+#sounds,#wardrobe{max-height:90vh;overflow:auto}
+#sounds{width:min(430px,96vw)}
+#wear{color:#f3cf93}
+</style>
+
+<script id="figure-data" type="application/octet-stream"></script>
+<script>// Only used by HTTP builds. Keep the real stage programs as classic scripts
+// so inline controls retain the original global scope and navigation behavior.
+;(async()=>{
+ const note=document.getElementById('figure-note')
+ function script(file){
+  return new Promise((resolve,reject)=>{
+   const s=document.createElement('script');s.src='./assets/'+file
+   s.onload=resolve;s.onerror=reject;document.body.append(s)
+  })
+ }
+ window.unpackFeiyu=async function(data){
+  if(typeof DecompressionStream==='function'){
+   const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))
+   return new Uint8Array(await new Response(stream).arrayBuffer())
+  }
+  if(!window.feiyuGunzip)await script('inflate.js')
+  return window.feiyuGunzip(data)
+ }
+ const controls=[...document.querySelectorAll('header,footer,#kit,nav,#cues')]
+ controls.forEach(n=>n.inert=true)
+ note.textContent='正在载入舞台…'
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),90000)
+ try{
+  const r=await fetch('./assets/stage.bin',{signal:abort.signal})
+  if(!r.ok)throw Error('Stage HTTP '+r.status)
+  let data=new Uint8Array(await r.arrayBuffer())
+  if(data[0]===31&&data[1]===139)data=await window.unpackFeiyu(data)
+  if(data.length!==21860272||new DataView(data.buffer).getUint32(0,true)!==0x46546c67)throw Error('Incomplete stage')
+  window.stageData=data
+  await script('stage.js')
+  delete window.stageData
+  if(!document.getElementById('cv'))return
+  if(!window.stageIsReady)throw Error('Stage initialization failed')
+  controls.forEach(n=>n.inert=false)
+  note.textContent='正在加载飞鱼服手办…'
+  await script('figure.js')
+ }catch(e){
+  console.warn('Stage load',e)
+  const retry=document.createElement('button');retry.textContent='重新载入';retry.onclick=()=>location.reload()
+  const pic=document.getElementById('poster').content.firstElementChild.cloneNode();pic.alt='飞鱼服手办静态参考图'
+  note.replaceChildren(pic,'舞台资源载入失败，请检查网络或使用离线版。',retry)
+ }finally{clearTimeout(timer)}
+})()
+</script>
+</html>
